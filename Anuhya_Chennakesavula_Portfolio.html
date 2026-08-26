@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anuhya Chennakesavula — Talent Acquisition & Recruitment Coordination</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FAF7F2;
+    --paper-dim:#F1ECE4;
+    --ink:#251C2E;
+    --ink-soft:#4A4053;
+    --plum:#7A2048;
+    --plum-deep:#591534;
+    --amber:#C98A3E;
+    --mauve:#9089A0;
+    --line:#E2DACD;
+    --check:#4E7A57;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    font-weight:400;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    margin:0;
+    color:var(--ink);
+    font-weight:600;
+  }
+  .mono{
+    font-family:'IBM Plex Mono', monospace;
+    letter-spacing:0.04em;
+  }
+  a{color:var(--plum);}
+  .wrap{max-width:920px;margin:0 auto;padding:0 28px;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:76px 0 54px;
+    border-bottom:1px solid var(--line);
+    position:relative;
+  }
+  .hero .eyebrow{
+    font-size:12px;
+    text-transform:uppercase;
+    color:var(--plum);
+    margin-bottom:18px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .hero .eyebrow .dot{
+    width:6px;height:6px;border-radius:50%;background:var(--check);
+    box-shadow:0 0 0 3px rgba(78,122,87,0.15);
+  }
+  .hero h1{
+    font-size:clamp(38px, 6vw, 58px);
+    line-height:1.05;
+    letter-spacing:-0.01em;
+  }
+  .hero .role{
+    margin-top:14px;
+    font-size:19px;
+    color:var(--ink-soft);
+    font-weight:400;
+    max-width:560px;
+  }
+  .hero .role strong{color:var(--plum-deep); font-weight:600;}
+  .contact-row{
+    margin-top:30px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px 22px;
+    font-size:14px;
+  }
+  .contact-row span{
+    display:flex;align-items:center;gap:7px;
+    color:var(--ink-soft);
+  }
+  .contact-row a{text-decoration:none;color:var(--ink-soft);}
+  .contact-row a:hover{color:var(--plum);}
+  .target-card{
+    margin-top:38px;
+    background:var(--plum);
+    color:var(--paper);
+    border-radius:4px;
+    padding:18px 22px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .target-card .t-label{
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    opacity:0.75;
+    margin-bottom:4px;
+  }
+  .target-card .t-role{font-family:'Fraunces',serif; font-size:19px; font-weight:600;}
+  .target-card .t-status{
+    font-size:12px;
+    background:rgba(255,255,255,0.14);
+    padding:6px 12px;
+    border-radius:20px;
+    white-space:nowrap;
+  }
+
+  /* ---------- SECTION LABELS ---------- */
+  section{padding:56px 0;border-bottom:1px solid var(--line);}
+  .sec-head{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    margin-bottom:32px;
+  }
+  .sec-head .idx{
+    font-size:12px;
+    color:var(--amber);
+  }
+  .sec-head h2{font-size:26px;}
+
+  /* ---------- SUMMARY ---------- */
+  .summary p{
+    font-size:17px;
+    color:var(--ink-soft);
+    max-width:680px;
+  }
+
+  /* ---------- TIMELINE ---------- */
+  .timeline{
+    display:flex;
+    flex-wrap:wrap;
+    gap:0;
+    position:relative;
+  }
+  .tl-item{
+    flex:1 1 190px;
+    padding:0 20px 0 0;
+    position:relative;
+  }
+  .tl-item:not(:last-child)::after{
+    content:"";
+    position:absolute;
+    top:9px;
+    right:0;
+    width:20px;
+    height:1px;
+    background:var(--line);
+  }
+  .tl-year{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--amber);
+    margin-bottom:10px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .tl-year::before{
+    content:"";
+    width:8px;height:8px;border-radius:50%;
+    background:var(--plum);
+    display:inline-block;
+  }
+  .tl-item h3{font-size:16px;margin-bottom:6px;line-height:1.3;}
+  .tl-item p{
+    font-size:13.5px;
+    color:var(--mauve);
+    margin:0;
+  }
+
+  /* ---------- JD MATCH (signature) ---------- */
+  .match-list{
+    display:flex;
+    flex-direction:column;
+    gap:0;
+    border-top:1px solid var(--line);
+  }
+  .match-row{
+    display:grid;
+    grid-template-columns:1fr 28px 1fr;
+    gap:18px;
+    align-items:center;
+    padding:20px 0;
+    border-bottom:1px solid var(--line);
+    opacity:0;
+    transform:translateY(10px);
+    transition:opacity 0.5s ease, transform 0.5s ease;
+  }
+  .match-row.show{opacity:1;transform:translateY(0);}
+  .match-need{
+    font-size:14px;
+    color:var(--ink-soft);
+  }
+  .match-need .m-label{
+    font-size:10.5px;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color:var(--mauve);
+    display:block;
+    margin-bottom:5px;
+  }
+  .match-mid{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .match-mid svg{width:16px;height:16px;}
+  .match-have{
+    font-size:14px;
+    color:var(--ink);
+    font-weight:500;
+    background:var(--paper-dim);
+    padding:12px 14px;
+    border-left:2px solid var(--check);
+  }
+  .match-have .m-label{
+    font-size:10.5px;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color:var(--check);
+    display:block;
+    margin-bottom:5px;
+    font-weight:600;
+  }
+
+  /* ---------- SKILLS ---------- */
+  .skill-groups{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(240px,1fr));
+    gap:28px;
+  }
+  .skill-group h3{
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color:var(--plum);
+    margin-bottom:14px;
+    font-family:'Work Sans',sans-serif;
+    font-weight:600;
+  }
+  .chips{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{
+    font-size:13px;
+    padding:7px 13px;
+    border:1px solid var(--line);
+    border-radius:20px;
+    color:var(--ink-soft);
+    background:var(--paper);
+  }
+
+  /* ---------- EDU + CERTS ---------- */
+  .two-col{
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    gap:48px;
+  }
+  .edu-item{margin-bottom:22px;}
+  .edu-item:last-child{margin-bottom:0;}
+  .edu-item .degree{font-size:16px;font-weight:600;font-family:'Fraunces',serif;}
+  .edu-item .school{font-size:14px;color:var(--ink-soft);margin-top:3px;}
+  .edu-item .score{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    color:var(--amber);
+    margin-top:5px;
+  }
+  .cert-item{
+    display:flex;
+    gap:12px;
+    padding:14px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .cert-item:last-child{border-bottom:none;}
+  .cert-item .c-dot{
+    width:6px;height:6px;border-radius:50%;
+    background:var(--plum);
+    margin-top:8px;
+    flex-shrink:0;
+  }
+  .cert-item .c-name{font-size:15px;font-weight:500;}
+  .cert-item .c-org{font-size:13px;color:var(--mauve);margin-top:2px;}
+
+  /* ---------- WHY FIT ---------- */
+  .fit-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:18px;}
+  .fit-list li{
+    display:flex;
+    gap:14px;
+    font-size:15.5px;
+    color:var(--ink-soft);
+    align-items:flex-start;
+  }
+  .fit-list .f-mark{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    color:var(--amber);
+    padding-top:2px;
+    flex-shrink:0;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    padding:52px 0 70px;
+    text-align:center;
+  }
+  footer h2{font-size:24px;margin-bottom:10px;}
+  footer p{color:var(--ink-soft);font-size:15px;margin-bottom:26px;}
+  .foot-links{
+    display:flex;
+    justify-content:center;
+    gap:24px;
+    flex-wrap:wrap;
+    font-size:14px;
+  }
+  .foot-links a{
+    text-decoration:none;
+    color:var(--plum-deep);
+    border-bottom:1px solid var(--plum-deep);
+    padding-bottom:2px;
+  }
+
+  @media(max-width:640px){
+    .two-col{grid-template-columns:1fr;}
+    .match-row{grid-template-columns:1fr;gap:8px;}
+    .match-mid{transform:rotate(90deg);justify-content:flex-start;padding-left:2px;}
+    .tl-item{flex:1 1 45%;padding-right:14px;}
+    .target-card{flex-direction:column;align-items:flex-start;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .match-row{transition:none;opacity:1;transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <section class="hero">
+    <div class="eyebrow"><span class="dot"></span> AVAILABLE &nbsp;·&nbsp; IMMEDIATE JOINER</div>
+    <h1>Anuhya<br>Chennakesavula</h1>
+    <p class="role">MCA graduate building a career in <strong>Talent Acquisition & Recruitment Coordination</strong> — scheduling, candidate experience, and the reporting that keeps a hiring team honest.</p>
+    <div class="contact-row">
+      <span>Vijayawada, Andhra Pradesh</span>
+      <span><a href="mailto:anuhyachennakesavula@gmail.com">anuhyachennakesavula@gmail.com</a></span>
+      <span><a href="tel:7989772684">7989772684</a></span>
+    </div>
+    <div class="target-card">
+      <div>
+        <div class="t-label">Applying for</div>
+        <div class="t-role">Trainee – Recruitment Coordinator, Meesho</div>
+      </div>
+      <div class="t-status">Bangalore · HR &amp; CREWS</div>
+    </div>
+  </section>
+
+  <section class="summary">
+    <div class="sec-head"><span class="idx mono">Profile</span><h2>Summary</h2></div>
+    <p>MCA graduate with a strong foundation in recruitment coordination, candidate scheduling, and HR documentation. Skilled at managing end‑to‑end interview logistics, maintaining accurate hiring data, and preparing reports and dashboards. Effective communicator with a metrics‑driven mindset, eager to support a fast‑paced Talent Acquisition team while ensuring a seamless candidate experience.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="idx mono">Path</span><h2>Readiness Timeline</h2></div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-year">2020</div>
+        <h3>Intermediate</h3>
+        <p>Board of Intermediate Education, AP — 83.41%</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2023</div>
+        <h3>B.Sc. Computer Science</h3>
+        <p>Vikas Degree College, Krishna University — CGPA 7.73</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2025</div>
+        <h3>MCA</h3>
+        <p>P.B. Siddhartha College — CGPA 8.80</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2025</div>
+        <h3>TA &amp; HR Analytics Certified</h3>
+        <p>Great Learning</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">Now</div>
+        <h3>Ready to join</h3>
+        <p>Fixed day shifts, fast‑paced environment</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="idx mono">Fit</span><h2>Matched to the Meesho brief</h2></div>
+    <div class="match-list" id="matchList">
+      <div class="match-row">
+        <div class="match-need"><span class="m-label">What the role needs</span>Scheduling &amp; coordinating interviews, managing virtual interview drives</div>
+        <div class="match-mid"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#C98A3E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="match-have"><span class="m-label">What I bring</span>Interview scheduling &amp; coordination, end‑to‑end recruitment process support</div>
+      </div>
+      <div class="match-row">
+        <div class="match-need"><span class="m-label">What the role needs</span>Creating job posts, screening resumes, communicating feedback</div>
+        <div class="match-mid"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#C98A3E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="match-have"><span class="m-label">What I bring</span>Job posting creation, resume/application screening &amp; candidate feedback communication</div>
+      </div>
+      <div class="match-row">
+        <div class="match-need"><span class="m-label">What the role needs</span>Preparation of reports &amp; dashboards, updating data</div>
+        <div class="match-mid"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#C98A3E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="match-have"><span class="m-label">What I bring</span>Report &amp; dashboard preparation, data/record management and updates</div>
+      </div>
+      <div class="match-row">
+        <div class="match-need"><span class="m-label">What the role needs</span>Strong stakeholder &amp; candidate communication</div>
+        <div class="match-mid"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#C98A3E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="match-have"><span class="m-label">What I bring</span>Candidate, employee &amp; stakeholder communication with a candidate‑experience focus</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="idx mono">Toolkit</span><h2>Core Skills</h2></div>
+    <div class="skill-groups">
+      <div class="skill-group">
+        <h3>Recruitment Coordination</h3>
+        <div class="chips">
+          <span class="chip">Interview scheduling</span>
+          <span class="chip">End‑to‑end hiring support</span>
+          <span class="chip">Job postings</span>
+          <span class="chip">Resume screening</span>
+          <span class="chip">Candidate feedback</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Data &amp; Tools</h3>
+        <div class="chips">
+          <span class="chip">MS Excel</span>
+          <span class="chip">MS Word</span>
+          <span class="chip">PowerPoint</span>
+          <span class="chip">Reports &amp; dashboards</span>
+          <span class="chip">Record management</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Working Style</h3>
+        <div class="chips">
+          <span class="chip">Stakeholder communication</span>
+          <span class="chip">Organized &amp; detail‑oriented</span>
+          <span class="chip">Multitasking</span>
+          <span class="chip">Time management</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="two-col">
+      <div>
+        <div class="sec-head"><span class="idx mono">01</span><h2>Education</h2></div>
+        <div class="edu-item">
+          <div class="degree">Master of Computer Applications (MCA)</div>
+          <div class="school">P.B. Siddhartha College of Arts &amp; Science, 2025</div>
+          <div class="score">CGPA 8.80 · 78.2%</div>
+        </div>
+        <div class="edu-item">
+          <div class="degree">B.Sc. Computer Science</div>
+          <div class="school">Vikas Degree College, Machilipatnam (Krishna University), 2023</div>
+          <div class="score">CGPA 7.73 · 77.3%</div>
+        </div>
+        <div class="edu-item">
+          <div class="degree">Intermediate (12th Standard)</div>
+          <div class="school">Board of Intermediate Education, Andhra Pradesh, 2020</div>
+          <div class="score">83.41%</div>
+        </div>
+      </div>
+      <div>
+        <div class="sec-head"><span class="idx mono">02</span><h2>Certifications</h2></div>
+        <div class="cert-item">
+          <div class="c-dot"></div>
+          <div>
+            <div class="c-name">Talent Acquisition and Recruitment</div>
+            <div class="c-org">Great Learning</div>
+          </div>
+        </div>
+        <div class="cert-item">
+          <div class="c-dot"></div>
+          <div>
+            <div class="c-name">HR Analytics</div>
+            <div class="c-org">Great Learning</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="border-bottom:none;">
+    <div class="sec-head"><span class="idx mono">Why</span><h2>Why I'm a good fit</h2></div>
+    <ul class="fit-list">
+      <li><span class="f-mark">→</span>Immediate joiner, energetic and self‑motivated with a genuine passion for talent acquisition and recruitment coordination.</li>
+      <li><span class="f-mark">→</span>Comfortable working in a fast‑paced, target‑ and metrics‑driven environment with fixed day shifts.</li>
+      <li><span class="f-mark">→</span>Strong academic record reflecting discipline, consistency, and commitment to stakeholder‑focused work.</li>
+      <li><span class="f-mark">→</span>Handled student records and institutional reports with a strong focus on accuracy and confidentiality — the same rigor hiring data demands.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <h2>Let's talk hiring.</h2>
+    <p>Open to the Trainee – Recruitment Coordinator role and ready to start immediately.</p>
+    <div class="foot-links">
+      <a href="mailto:anuhyachennakesavula@gmail.com">Email</a>
+      <a href="tel:7989772684">Call</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+  const rows = document.querySelectorAll('.match-row');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach((entry, i)=>{
+      if(entry.isIntersecting){
+        setTimeout(()=>entry.target.classList.add('show'), i*90);
+        io.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.2});
+  rows.forEach(r=>io.observe(r));
+</script>
+
+</body>
+</html>
